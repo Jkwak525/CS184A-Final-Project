@@ -1,0 +1,9 @@
+# Store text files with LF line endings so diffs stay clean when switching
+# between the Windows PC and the MacBook.
+* text=auto eol=lf
+
+# Binary outputs: never touch line endings
+*.npy binary
+*.png binary
+*.pdb binary
+*.gz binary

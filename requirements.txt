@@ -1,0 +1,19 @@
+# Core
+pandas
+numpy
+pyyaml
+requests
+tqdm
+
+# Biology
+biopython
+
+# ML
+scikit-learn
+# PyTorch: install separately per README (CUDA build on PC, default build on Mac)
+# torch
+
+# Plotting / notebooks
+matplotlib
+seaborn
+jupyter

@@ -1,0 +1,28 @@
+# Destabilization vs. Structural Context in Epilepsy Ion Channel Variants
+
+**Question:** Among epilepsy-associated ion channel missense variants, does predicted protein destabilization explain pathogenicity as well as 3D structural location does?
+
+We train classifiers (logistic regression and a 2D CNN) to predict whether variants are pathogenic, and compare models built on stability (ΔΔG) against models built on the 3D structural neighborhood, evaluated with leave-one-gene-out cross-validation.
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Install PyTorch separately for your machine (see https://pytorch.org/get-started/locally/):
+- **PC (NVIDIA RTX 2060):** choose the CUDA build
+- **MacBook:** default build (uses Apple Silicon GPU via MPS if available)
+
+ThermoMPNN (stability predictions) is installed separately on the PC — see its GitHub repository.
+
+## Project structure
+See `CLAUDE.md` for full context and `docs/project_plan.md` for the phase-by-phase plan.
+
+## Reproducing results
+(To be filled in as the pipeline is built.)
+
+## Data sources
+ClinVar, gnomAD, AlphaFold Protein Structure Database, UniProt.

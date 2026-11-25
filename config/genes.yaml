@@ -1,0 +1,36 @@
+# Gene panel. Start with the 5 core genes; add extras only if on schedule.
+# Core IDs verified 2026-11-25 via the UniProt REST API: all reviewed (Swiss-Prot),
+# Homo sapiens, gene name matches. canonical_length = length of the UniProt
+# canonical isoform; ClinVar/gnomAD positions beyond it signal a transcript mismatch.
+
+core:
+  - gene: SCN1A
+    uniprot_id: P35498   # Nav1.1 — Dravet syndrome (mostly loss-of-function)
+    canonical_length: 2009
+  - gene: SCN2A
+    uniprot_id: Q99250   # Nav1.2 — GoF early-infantile epilepsy / LoF autism-ID
+    canonical_length: 2005
+  - gene: SCN8A
+    uniprot_id: Q9UQD0   # Nav1.6
+    canonical_length: 1980
+  - gene: KCNQ2
+    uniprot_id: O43526   # Kv7.2 potassium channel
+    canonical_length: 872
+  - gene: KCNQ3
+    uniprot_id: O43525   # Kv7.3 potassium channel
+    canonical_length: 872
+
+optional:
+  - gene: KCNT1
+  - gene: CACNA1A
+  - gene: GRIN2A
+  - gene: GRIN2B
+
+filters:
+  min_review_stars: 1
+  min_plddt: 70
+  gnomad_min_allele_count: 2
+
+patch:
+  n_residues: 32
+  distance_scale_angstrom: 20
