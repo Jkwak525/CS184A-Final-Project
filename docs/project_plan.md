@@ -4,7 +4,7 @@ Each phase ends with a checkpoint. Don't move on until it passes.
 If behind schedule on Day 5: cut genes, not writing time.
 
 ## Phase 0: Setup (Day 1, ~2 hrs)
-- [ ] Create GitHub repo from this starter kit; push initial commit
+- [x] Create GitHub repo from this starter kit; push initial commit — github.com/Jkwak525/CS184A-Final-Project
 - [x] Create Python environment from `requirements.txt` (install PyTorch per README instructions for your machine) — PC done (torch 2.14.1+cu126, CUDA OK); MacBook pending
 - [x] Verify UniProt IDs in `config/genes.yaml` against uniprot.org
 - **Checkpoint:** environment installs on both machines; `python -c "import torch, Bio, sklearn"` works

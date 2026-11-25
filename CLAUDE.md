@@ -108,4 +108,4 @@ notes.md                   my own-words notes per phase (report draft)
 Suggested `src/` modules (create as we go): `data_clinvar.py`, `data_gnomad.py`, `uniprot.py`, `structures.py`, `patches.py`, `stability.py`, `conservation.py`, `build_features.py`, `splits.py`, `models_lr.py`, `models_cnn.py`, `evaluate.py`, `analysis.py`.
 
 ## Current status
-Phase 0 mostly done (2026-11-25): PC venv at `.venv` works with CUDA; UniProt IDs verified. Remaining: git repo + GitHub push (git not yet installed on PC), MacBook environment.
+Phase 0 mostly done (2026-11-25): PC venv at `.venv` works with CUDA; UniProt IDs verified. Repo pushed to github.com/Jkwak525/CS184A-Final-Project. Remaining: MacBook environment, Phase 0 paragraph in notes.md.
