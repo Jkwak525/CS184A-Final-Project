@@ -10,11 +10,11 @@ If behind schedule on Day 5: cut genes, not writing time.
 - **Checkpoint:** environment installs on both machines; `python -c "import torch, Bio, sklearn"` works
 
 ## Phase 1: Labeled variants (Days 1–3) — hardest phase
-- [ ] Download ClinVar `variant_summary.txt.gz` to `data/raw/`
-- [ ] Filter: GRCh38, panel genes, missense only, review ≥1 star, label mapping
-- [ ] Download gnomAD missense per gene (browser CSV export); label 0; remove ClinVar overlap
-- [ ] **Verify wild-type aa matches UniProt canonical sequence at each position; drop + count mismatches**
-- [ ] Deduplicate on (gene, position, wt, mut); drop conflicting labels
+- [x] Download ClinVar `variant_summary.txt.gz` to `data/raw/` — 2026-11-23 release
+- [x] Filter: GRCh38, panel genes, missense only, review ≥1 star, label mapping — `src/data_clinvar.py`
+- [x] Download gnomAD missense per gene (GraphQL API instead of browser export, for reproducibility); label 0; remove ClinVar overlap — `src/data_gnomad.py`
+- [x] **Verify wild-type aa matches UniProt canonical sequence at each position; drop + count mismatches** — `src/build_variants.py`
+- [x] Deduplicate on (gene, position, wt, mut); drop conflicting labels
 - **Checkpoint:** `data/processed/variants.csv` (gene, uniprot_id, position, wt_aa, mut_aa, label, source) + bar chart of pathogenic vs benign per gene
 
 ## Phase 2: Structures + structural images (Days 3–4)

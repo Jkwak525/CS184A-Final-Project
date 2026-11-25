@@ -1,0 +1,9 @@
+step,n
+ClinVar labeled variants (input),2220
+gnomAD variants (input),2761
+ClinVar dropped: wild-type aa != UniProt,0
+gnomAD dropped: wild-type aa != UniProt,0
+"gnomAD dropped: ClinVar calls it P/LP, VUS or conflicting",1687
+duplicate rows merged (same protein change),179
+variants dropped: conflicting labels,0
+final variants,3115

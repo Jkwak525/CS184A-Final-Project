@@ -108,4 +108,8 @@ notes.md                   my own-words notes per phase (report draft)
 Suggested `src/` modules (create as we go): `data_clinvar.py`, `data_gnomad.py`, `uniprot.py`, `structures.py`, `patches.py`, `stability.py`, `conservation.py`, `build_features.py`, `splits.py`, `models_lr.py`, `models_cnn.py`, `evaluate.py`, `analysis.py`.
 
 ## Current status
-Phase 0 mostly done (2026-11-25): PC venv at `.venv` works with CUDA; UniProt IDs verified. Repo pushed to github.com/Jkwak525/CS184A-Final-Project. Remaining: MacBook environment, Phase 0 paragraph in notes.md.
+Phase 0 done on PC (2026-11-25); repo at github.com/Jkwak525/CS184A-Final-Project.
+Phase 1 done (2026-11-25): `data/processed/variants.csv` = 3,115 variants (2,003 P / 1,112 B).
+Rebuild: `python -m src.data_clinvar`, `python -m src.data_gnomad`, `python -m src.build_variants`.
+Decisions: both sources restricted to each gene's MANE transcript (refseq_transcript in genes.yaml); gnomAD via API with QC PASS + AC ≥ 2; gnomAD variants that ClinVar calls anything but B/LB are removed.
+Open: MacBook environment; Phase 0 + Phase 1 paragraphs in notes.md. Next: Phase 2.

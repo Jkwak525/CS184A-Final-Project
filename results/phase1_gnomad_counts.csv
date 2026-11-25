@@ -1,0 +1,7 @@
+step,rows_remaining
+all gnomAD variants in panel genes,34068
+missense,8793
+protein change reported on the MANE transcript,7632
+passed gnomAD QC filters,5913
+allele count >= 2,2761
+parsed protein change,2761

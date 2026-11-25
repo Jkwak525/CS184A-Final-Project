@@ -1,0 +1,6 @@
+gene,benign,pathogenic,total,pct_pathogenic
+KCNQ2,164,358,522,68.6
+KCNQ3,189,32,221,14.5
+SCN1A,289,996,1285,77.5
+SCN2A,229,354,583,60.7
+SCN8A,241,263,504,52.2

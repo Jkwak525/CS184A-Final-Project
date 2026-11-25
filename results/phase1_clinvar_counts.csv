@@ -1,0 +1,8 @@
+step,rows_remaining
+rows mentioning a panel gene,30332
+GRCh38 only,15160
+single nucleotide variants,13397
+"missense (parsed p.Xxx123Yyy, no Ter / =)",7861
+on the gene's main RefSeq transcript,7825
+review status >= 1 star,7536
+clear P/LP or B/LB classification,2220
