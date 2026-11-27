@@ -9,6 +9,9 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 
+# Structural images: 11 MB, rebuilt in seconds by `python -m src.patches`
+data/processed/patches/*.npy
+
 # Model checkpoints
 *.pt
 *.pth

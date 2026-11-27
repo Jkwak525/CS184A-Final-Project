@@ -13,6 +13,13 @@ After each phase, write a short paragraph: what I did, why, and what I found. Th
 
 
 ## Phase 2 — Structures and images
+- AlphaFold v6 canonical models (AF-<ID>-F1); sequence identical to UniProt for all 5 genes. (AlphaFold DB also has isoform models — avoided.)
+- pLDDT ≥ 70 filter kept 85.9% of pathogenic but only 32.6% of benign variants → 1,720 P / 363 B (KCNQ2 32 B, KCNQ3 33 B). See `results/phase2_plddt_filter.csv`.
+- Why keep 70: on all variants pLDDT alone gives AUROC 0.82 (a "folded vs disordered" confound); within pLDDT ≥ 70 it is 0.55. Filtering stops Model B winning by detecting disorder, and ΔΔG is meaningless in disordered regions anyway. Cost: conclusions apply to the well-folded parts of the channels.
+- 1,363 images (one per position). Pore residue images = patchwork of distant segments packed together; C-terminal helix = single diagonal band.
+- Limitation: AlphaFold models one chain. Na channels are one chain (pore complete); KCNQ pores are formed by 4 subunits, so KCNQ pore neighborhoods miss the other subunits.
+
+(My paragraph:)
 
 ## Phase 3 — Stability and conservation
 - Single-feature AUROC (ΔΔG):

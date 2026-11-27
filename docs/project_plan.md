@@ -18,11 +18,11 @@ If behind schedule on Day 5: cut genes, not writing time.
 - **Checkpoint:** `data/processed/variants.csv` (gene, uniprot_id, position, wt_aa, mut_aa, label, source) + bar chart of pathogenic vs benign per gene
 
 ## Phase 2: Structures + structural images (Days 3–4)
-- [ ] Download AlphaFold structures for each UniProt ID
-- [ ] Extract Cα coordinates and pLDDT (B-factor column)
-- [ ] Drop variants at residues with pLDDT < 70
-- [ ] Build 2-channel 32×32 image per mutated position; save `.npy`
-- [ ] Plot a few images (pore residue vs loop residue) — they should look different
+- [x] Download AlphaFold structures for each UniProt ID — canonical AF-<ID>-F1 v6 models; sequences verified identical to UniProt
+- [x] Extract Cα coordinates and pLDDT (B-factor column) — `src/structures.py` → `residues.csv`
+- [x] Drop variants at residues with pLDDT < 70 — `variants_filtered.csv` (1,720 P / 363 B)
+- [x] Build 2-channel 32×32 image per mutated position; save `.npy` — `src/patches.py`, 1,363 images
+- [x] Plot a few images (pore residue vs loop residue) — `figures/phase2_example_patches.png`
 - **Checkpoint:** one image per position; I can explain what each pixel means
 
 ## Phase 3: Stability + conservation features (Days 4–5)

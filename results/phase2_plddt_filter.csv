@@ -1,0 +1,11 @@
+gene,label,before,after,pct_kept
+KCNQ2,benign,164,32,19.5
+KCNQ2,pathogenic,358,309,86.3
+KCNQ3,benign,189,33,17.5
+KCNQ3,pathogenic,32,29,90.6
+SCN1A,benign,289,113,39.1
+SCN1A,pathogenic,996,893,89.7
+SCN2A,benign,229,105,45.9
+SCN2A,pathogenic,354,281,79.4
+SCN8A,benign,241,80,33.2
+SCN8A,pathogenic,263,208,79.1

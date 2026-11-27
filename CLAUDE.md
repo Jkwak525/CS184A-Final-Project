@@ -112,4 +112,6 @@ Phase 0 done on PC (2026-11-25); repo at github.com/Jkwak525/CS184A-Final-Projec
 Phase 1 done (2026-11-25): `data/processed/variants.csv` = 3,115 variants (2,003 P / 1,112 B).
 Rebuild: `python -m src.data_clinvar`, `python -m src.data_gnomad`, `python -m src.build_variants`.
 Decisions: both sources restricted to each gene's MANE transcript (refseq_transcript in genes.yaml); gnomAD via API with QC PASS + AC ≥ 2; gnomAD variants that ClinVar calls anything but B/LB are removed.
-Open: MacBook environment; Phase 0 + Phase 1 paragraphs in notes.md. Next: Phase 2.
+Phase 2 done (2026-11-27): `variants_filtered.csv` (pLDDT ≥ 70: 1,720 P / 363 B), `residues.csv`, 1,363 images in `data/processed/patches/` (patches.npy is gitignored — rebuild with `python -m src.structures` then `python -m src.patches`).
+Decision: kept pLDDT ≥ 70 because unfiltered pLDDT alone has AUROC 0.82 (disorder confound) vs 0.55 after filtering.
+Open: MacBook environment; Phase 0–2 paragraphs in notes.md. Next: Phase 3 (ThermoMPNN on 6 GB GPU, jackhmmer, BLOSUM62).
