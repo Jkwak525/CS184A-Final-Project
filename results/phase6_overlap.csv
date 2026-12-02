@@ -1,0 +1,8 @@
+region,found by both,missed by A only,missed by B only,missed by both,median_ddg_pathogenic,median_ddg_benign
+S1-S3,129,14,25,57,0.834,0.396
+S4 voltage sensor,132,12,6,12,1.016,0.954
+Pore (S5-S6),471,85,33,74,0.866,0.553
+Extracellular loops,126,27,13,51,1.261,0.086
+Short cytoplasmic linkers,85,15,10,34,0.615,0.54
+Large cytoplasmic parts,158,24,37,84,0.67,0.309
+ALL,1101,177,124,312,0.892,0.326

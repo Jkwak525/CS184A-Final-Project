@@ -1,16 +1,3 @@
-"""Download missense variants per gene from gnomAD v4 and label them benign (0).
-
-Why gnomAD: severe epilepsy genes have very few benign variants in ClinVar.
-Variants seen (more than once) in ~800k gnomAD individuals are unlikely to cause
-severe early-onset epilepsy, so we treat them as "likely benign". This is an
-assumption, not a confirmed label -> it goes in the report's limitations.
-
-Run:  python -m src.data_gnomad
-Output: data/raw/gnomad/<GENE>.json         (raw API responses, cached)
-        data/processed/gnomad_missense.csv   (one row per gnomAD variant)
-        results/phase1_gnomad_counts.csv     (rows left after each filter step)
-"""
-
 import json
 import re
 import time
@@ -21,10 +8,9 @@ from Bio.SeqUtils import seq1
 
 from src.config import PROCESSED_DIR, RAW_DIR, RESULTS_DIR, core_genes, core_transcripts, load_config
 
-GNOMAD_API = "https://gnomad.broadinstitute.org/api"
+GNOMAD_API = "https://gnomad.broadinstitute.org/api"  ### <- this group exists to set where gnomAD data comes from and is cached
 CACHE_DIR = RAW_DIR / "gnomad"
 
-# GraphQL query: the gene's MANE transcript plus every variant gnomAD v4 has in it.
 QUERY = """
 query ($gene: String!) {
   gene(gene_symbol: $gene, reference_genome: GRCh38) {
@@ -38,27 +24,25 @@ query ($gene: String!) {
 }
 """
 
-HGVSP_PATTERN = re.compile(r"^p\.(?P<wt>[A-Z][a-z]{2})(?P<position>\d+)(?P<mut>[A-Z][a-z]{2})$")
+HGVSP_PATTERN = re.compile(r"^p\.(?P<wt>[A-Z][a-z]{2})(?P<position>\d+)(?P<mut>[A-Z][a-z]{2})$")  ### <- this group exists to match only missense protein changes
 
 
 def fetch_gene(gene: str) -> dict:
-    """Return the API response for one gene, using the cached copy if we have one."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     path = CACHE_DIR / f"{gene}.json"
     if not path.exists():
         response = requests.post(GNOMAD_API, json={"query": QUERY, "variables": {"gene": gene}},
                                  timeout=120)
-        response.raise_for_status()
+        response.raise_for_status()  ### <- this function exists to download and cache one gene's gnomAD variants
         payload = response.json()
         if "errors" in payload:
             raise RuntimeError(f"gnomAD API error for {gene}: {payload['errors']}")
         path.write_text(json.dumps(payload))
-        time.sleep(5)  # be polite: the public API is rate limited
+        time.sleep(5)
     return json.loads(path.read_text())["data"]["gene"]
 
 
 def variants_table(gene: str, gene_data: dict) -> pd.DataFrame:
-    """Flatten one gene's variants into a table with allele count and QC pass flag."""
     mane_transcript = gene_data["mane_select_transcript"]["ensembl_id"]
     rows = []
     for v in gene_data["variants"]:
@@ -66,14 +50,10 @@ def variants_table(gene: str, gene_data: dict) -> pd.DataFrame:
         rows.append({
             "gene": gene,
             "variant_id": v["variant_id"],
-            "consequence": v["consequence"],
+            "consequence": v["consequence"],  ### <- this function exists to flatten the response, with MANE, allele count and QC columns
             "hgvsp": v["hgvsp"],
-            # gnomAD sometimes reports the protein change on an alternative
-            # transcript; those positions don't line up with UniProt.
             "on_mane_transcript": v["transcript_id"] == mane_transcript,
-            # Total allele count across both gnomAD datasets.
             "allele_count": exome.get("ac", 0) + genome.get("ac", 0),
-            # QC: an empty filters list means the variant PASSed in that dataset.
             "passes_qc": (bool(exome) and not exome.get("filters"))
                          or (bool(genome) and not genome.get("filters")),
         })
@@ -81,9 +61,8 @@ def variants_table(gene: str, gene_data: dict) -> pd.DataFrame:
 
 
 def check_same_transcript(gene: str, gene_data: dict):
-    """gnomAD numbers positions on the MANE transcript; make sure ClinVar uses the same one."""
     refseq = (gene_data["mane_select_transcript"] or {}).get("refseq_id", "")
-    if refseq.split(".")[0] != core_transcripts()[gene]:
+    if refseq.split(".")[0] != core_transcripts()[gene]:  ### <- this function exists to make sure gnomAD and ClinVar number positions the same way
         raise ValueError(f"{gene}: gnomAD MANE transcript {refseq} differs from ClinVar's "
                          f"{core_transcripts()[gene]}; positions would not line up.")
 
@@ -106,8 +85,7 @@ def build_gnomad() -> tuple[pd.DataFrame, list[tuple[str, int]]]:
     df = df[df["passes_qc"]]
     counts.append(("passed gnomAD QC filters", len(df)))
 
-    # Singletons (seen once) are more likely to be errors or private damaging variants.
-    min_ac = load_config()["filters"]["gnomad_min_allele_count"]
+    min_ac = load_config()["filters"]["gnomad_min_allele_count"]  ### <- this function exists to filter to reliable missense variants, labeled likely benign
     df = df[df["allele_count"] >= min_ac]
     counts.append((f"allele count >= {min_ac}", len(df)))
 
@@ -133,7 +111,7 @@ def main():
     print("\nVariants per gene:")
     print(df["gene"].value_counts().to_string())
 
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)  ### <- this function exists to run the gnomAD step and save its tables
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(PROCESSED_DIR / "gnomad_missense.csv", index=False)
     pd.DataFrame(counts, columns=["step", "rows_remaining"]).to_csv(

@@ -1,15 +1,6 @@
-"""Combine ClinVar and gnomAD into the final labeled variant table.
-
-Run (after data_clinvar and data_gnomad):  python -m src.build_variants
-Output: data/processed/variants.csv           (gene, uniprot_id, position, wt_aa, mut_aa, label, source)
-        results/phase1_build_counts.csv        (what each step removed)
-        results/phase1_variant_counts.csv      (pathogenic / benign per gene)
-        figures/phase1_class_balance.png       (bar chart of the above)
-"""
-
 import matplotlib
 
-matplotlib.use("Agg")  # write image files without needing a display
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -17,40 +8,29 @@ from src.config import FIGURES_DIR, PROCESSED_DIR, RESULTS_DIR
 from src.data_clinvar import BENIGN
 from src.uniprot import load_sequences, wt_matches
 
-KEY = ["gene", "position", "wt_aa", "mut_aa"]  # identifies one protein-level variant
-OUTPUT_COLUMNS = ["gene", "uniprot_id", "position", "wt_aa", "mut_aa", "label", "source"]
+KEY = ["gene", "position", "wt_aa", "mut_aa"]
+OUTPUT_COLUMNS = ["gene", "uniprot_id", "position", "wt_aa", "mut_aa", "label", "source"]  ### <- this group exists to define what identifies a variant and which columns are saved
 
 
 def drop_wt_mismatches(df: pd.DataFrame, sequences: dict) -> tuple[pd.DataFrame, int]:
-    """Drop variants whose wild-type amino acid disagrees with UniProt (isoform mismatch)."""
     ok = [wt_matches(g, p, w, sequences) for g, p, w in zip(df["gene"], df["position"], df["wt_aa"])]
-    ok = pd.Series(ok, index=df.index)
+    ok = pd.Series(ok, index=df.index)  ### <- this function exists to drop and count variants that disagree with UniProt
     return df[ok], int((~ok).sum())
 
 
 def drop_gnomad_not_benign_in_clinvar(gnomad: pd.DataFrame, clinvar_all: pd.DataFrame):
-    """Remove gnomAD variants that ClinVar classifies as anything other than benign.
-
-    If a lab called a variant pathogenic, uncertain, or conflicting, being seen in
-    gnomAD is not enough evidence to call it benign.
-    """
     not_benign = clinvar_all[~clinvar_all["ClinicalSignificance"].isin(BENIGN)][KEY].drop_duplicates()
-    merged = gnomad.merge(not_benign, on=KEY, how="left", indicator=True)
+    merged = gnomad.merge(not_benign, on=KEY, how="left", indicator=True)  ### <- this function exists to remove gnomAD variants ClinVar does not call benign
     keep = merged["_merge"] == "left_only"
     return gnomad[keep.values], int((~keep).sum())
 
 
 def deduplicate(df: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
-    """One row per protein-level variant; drop variants whose sources give conflicting labels.
-
-    Duplicates arise when the same variant is in both ClinVar (benign) and gnomAD,
-    or when two different DNA changes produce the same amino acid change.
-    """
     grouped = df.groupby(KEY).agg(
         uniprot_id=("uniprot_id", "first"),
         n_labels=("label", "nunique"),
         label=("label", "first"),
-        source=("source", lambda s: "+".join(sorted(set(s)))),  # e.g. "clinvar+gnomad"
+        source=("source", lambda s: "+".join(sorted(set(s)))),  ### <- this function exists to keep one row per variant and drop conflicting labels
     ).reset_index()
     conflicts = int((grouped["n_labels"] > 1).sum())
     grouped = grouped[grouped["n_labels"] == 1]
@@ -59,7 +39,6 @@ def deduplicate(df: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
 
 
 def plot_class_balance(df: pd.DataFrame, path):
-    """Per gene: pathogenic bar next to a benign bar split by source."""
     pathogenic = df[df["label"] == 1].groupby("gene").size()
     benign = df[df["label"] == 0]
     benign_clinvar = benign[benign["source"].str.contains("clinvar")].groupby("gene").size()
@@ -68,20 +47,18 @@ def plot_class_balance(df: pd.DataFrame, path):
     pathogenic, benign_clinvar, benign_gnomad = (
         s.reindex(genes, fill_value=0) for s in (pathogenic, benign_clinvar, benign_gnomad))
 
-    # Colors: validated categorical palette, slots 1-3 in fixed order.
     blue, orange, aqua = "#2a78d6", "#eb6834", "#1baf7a"
     x = range(len(genes))
     width = 0.38
     fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor="#fcfcfb")
     ax.set_facecolor("#fcfcfb")
-    bar_style = dict(width=width, edgecolor="#fcfcfb", linewidth=2)  # 2px surface gap
+    bar_style = dict(width=width, edgecolor="#fcfcfb", linewidth=2)
     ax.bar([i - width / 2 for i in x], pathogenic, color=blue, label="Pathogenic (ClinVar)", **bar_style)
     ax.bar([i + width / 2 for i in x], benign_clinvar, color=orange, label="Benign (ClinVar)", **bar_style)
     ax.bar([i + width / 2 for i in x], benign_gnomad, bottom=benign_clinvar, color=aqua,
            label="Benign (gnomAD, AC ≥ 2)", **bar_style)
 
-    # Count labels on top of each bar so identity/value never relies on color alone.
-    for i, gene in enumerate(genes):
+    for i, gene in enumerate(genes):  ### <- this function exists to plot pathogenic vs benign counts per gene
         ax.text(i - width / 2, pathogenic[gene], f"{pathogenic[gene]:,}", ha="center", va="bottom",
                 fontsize=8, color="#52514e")
         total_benign = benign_clinvar[gene] + benign_gnomad[gene]
@@ -122,7 +99,7 @@ def main():
 
     combined = pd.concat([clinvar, gnomad], ignore_index=True)
     variants, conflicts, merged = deduplicate(combined)
-    counts.append(("duplicate rows merged (same protein change)", merged))
+    counts.append(("duplicate rows merged (same protein change)", merged))  ### <- this function exists to combine both sources into variants.csv
     counts.append(("variants dropped: conflicting labels", conflicts))
     counts.append(("final variants", len(variants)))
 

@@ -7,7 +7,8 @@ This file gives Claude Code the full context for this project. Read it at the st
 - I'm Joseph, a 4th-year UC Irvine student (Business Information Management, Bioinformatics minor). Strong quantitative/finance background; newer to structural biology.
 - This is the final project for my bioinformatics ML class. My professor allows AI tools but grades on **whether I understand what the code does and what the results mean**. Publication-level rigor is expected.
 - **Before writing code for a new step, explain the concept in plain language first** (what it does, why it matters, what could go wrong). Keep the explanation short, then write the code.
-- Write readable code: clear names, short functions, comments explaining *why* (not just what). Prefer simple, standard approaches over clever ones. I need to defend every line.
+- Write readable code: clear names, short functions, minimal comments. Prefer simple, standard approaches over clever ones. I need to defend every line.
+- **Comment format (no other comments or docstrings):** one comment per function or code group, to the right of its middle line, with the arrow pointing at the code: `### <- this function exists to ...`. Explanations go in chat, `notes.md` or the README.
 - After each phase, help me write a short paragraph in `notes.md` in my own words.
 - Time is tight: ~2 weeks total. Flag scope risks early and suggest cuts rather than letting things slip.
 
@@ -51,7 +52,7 @@ SCN1A, SCN2A, SCN8A, KCNQ2, KCNQ3 — see `config/genes.yaml`. Possible addition
 | B Structural context | 32×32 image + baseline features | 2D CNN |
 | C Combined | Model B + ΔΔG | 2D CNN |
 
-CNN: conv3×3(16)→ReLU→maxpool→conv3×3(32)→ReLU→maxpool→flatten→concat tabular→dense→dropout→sigmoid. Class-weighted BCE, Adam, early stopping on a held-out *training* gene, 3 seeds averaged.
+CNN: conv3×3(16)→ReLU→maxpool→conv3×3(32)→ReLU→maxpool→flatten→concat tabular→dense→dropout→sigmoid. Class-weighted BCE, Adam, early stopping on a held-out *training* gene, 10 seeds averaged.
 
 Logistic regression: `Pipeline(StandardScaler, LogisticRegression(class_weight="balanced"))`, tune C with GroupKFold on training genes only.
 
@@ -114,4 +115,9 @@ Rebuild: `python -m src.data_clinvar`, `python -m src.data_gnomad`, `python -m s
 Decisions: both sources restricted to each gene's MANE transcript (refseq_transcript in genes.yaml); gnomAD via API with QC PASS + AC ≥ 2; gnomAD variants that ClinVar calls anything but B/LB are removed.
 Phase 2 done (2026-11-27): `variants_filtered.csv` (pLDDT ≥ 70: 1,720 P / 363 B), `residues.csv`, 1,363 images in `data/processed/patches/` (patches.npy is gitignored — rebuild with `python -m src.structures` then `python -m src.patches`).
 Decision: kept pLDDT ≥ 70 because unfiltered pLDDT alone has AUROC 0.82 (disorder confound) vs 0.55 after filtering.
-Open: MacBook environment; Phase 0–2 paragraphs in notes.md. Next: Phase 3 (ThermoMPNN on 6 GB GPU, jackhmmer, BLOSUM62).
+Phase 3 done (2026-11-30): `features.csv` = 2,073 variants (1,714 P / 359 B; 10 dropped, no alignment at their residue). Rebuild: `python -m src.stability`, `python -m src.conservation`, `python -m src.build_features`.
+Phase 4 done (2026-11-30): `results/predictions_{0,A,B,C}.csv`. Rebuild: `python -m src.models_lr`, `python -m src.models_cnn`.
+Phase 5 done (2026-11-30): `results/phase5_*.csv`, `figures/phase5_model_comparison.png`. Rebuild: `python -m src.evaluate`, `python -m src.check_pooling`. Result: no clear difference between stability and structure within genes.
+Decision: mean per-gene AUROC is the main metric, pooled reported beside it (chosen after seeing both point estimates; disclose). Bootstrap resamples residues within each gene.
+Phase 6 done (2026-11-30; optional GoF/LoF comparison skipped 2026-12-01: needs new functional labels, time goes to the report): `results/phase6_*.csv`, `figures/phase6_*.png`. Rebuild: `python -m src.analysis`, `python -m src.check_regions`. Missed = below the gene's 80%-specificity cutoff (90% and 0.5 as sensitivity checks).
+Open: MacBook environment; Phase 0–6 paragraphs in notes.md. Next: Phase 7 (writing).

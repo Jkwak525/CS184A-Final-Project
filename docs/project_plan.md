@@ -26,30 +26,30 @@ If behind schedule on Day 5: cut genes, not writing time.
 - **Checkpoint:** one image per position; I can explain what each pixel means
 
 ## Phase 3: Stability + conservation features (Days 4–5)
-- [ ] Run ThermoMPNN on each structure (PC GPU); CHECK SIGN CONVENTION
-- [ ] jackhmmer MSAs via EBI HMMER web server → Shannon entropy per position
-- [ ] BLOSUM62 score per substitution (Biopython)
-- [ ] Merge into `data/processed/features.csv`
-- [ ] Plot ΔΔG by label; single-feature AUROC for ΔΔG and entropy
+- [x] Run ThermoMPNN on each structure (PC GPU); CHECK SIGN CONVENTION
+- [x] jackhmmer MSAs via EBI HMMER web server → Shannon entropy per position
+- [x] BLOSUM62 score per substitution (Biopython)
+- [x] Merge into `data/processed/features.csv`
+- [x] Plot ΔΔG by label; single-feature AUROC for ΔΔG and entropy
 - **Checkpoint:** no missing values; single-feature AUROCs > 0.5
 
 ## Phase 4: Models (Days 6–9)
-- [ ] Shared leave-one-gene-out split function
-- [ ] Models 0 and A (sklearn logistic regression, C tuned with GroupKFold on training genes)
-- [ ] Models B and C (PyTorch CNN, early stopping on held-out training gene, 3 seeds)
-- [ ] Save out-of-fold predictions to `results/predictions_<model>.csv`
+- [x] Shared leave-one-gene-out split function
+- [x] Models 0 and A (sklearn logistic regression, C tuned with GroupKFold on training genes)
+- [x] Models B and C (PyTorch CNN, early stopping on held-out training gene, 10 seeds)
+- [x] Save out-of-fold predictions to `results/predictions_<model>.csv`
 - **Checkpoint:** 4 prediction files, every variant appears exactly once in each
 
 ## Phase 5: Evaluation (Days 8–9)
-- [ ] AUROC + AUPRC pooled and per gene (report AUPRC positive-rate baseline)
-- [ ] Bootstrap 95% CIs (1,000 resamples)
-- [ ] Paired bootstrap differences: A−0, B−0, C−B, B−A
+- [x] AUROC + AUPRC pooled and per gene (report AUPRC positive-rate baseline)
+- [x] Bootstrap 95% CIs (1,000 resamples)
+- [x] Paired bootstrap differences: A−0, B−0, C−B, B−A
 - **Checkpoint:** results table + 3–4 sentence interpretation in `notes.md`
 
 ## Phase 6: Analysis (Days 10–11)
-- [ ] Download UniProt region annotations
-- [ ] Error analysis: where do each model's missed pathogenic variants fall?
-- [ ] (Optional, only if on schedule) GoF vs LoF ΔΔG comparison
+- [x] Download UniProt region annotations
+- [x] Error analysis: where do each model's missed pathogenic variants fall?
+- [x] (Optional) GoF vs LoF ΔΔG comparison: skipped (decided 2026-12-01)
 - **Checkpoint:** 2–3 figures supporting a clear claim
 
 ## Phase 7: Writing (Days 12–14)

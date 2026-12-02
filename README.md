@@ -22,7 +22,33 @@ ThermoMPNN (stability predictions) is installed separately on the PC — see its
 See `CLAUDE.md` for full context and `docs/project_plan.md` for the phase-by-phase plan.
 
 ## Reproducing results
-(To be filled in as the pipeline is built.)
+Put ClinVar's `variant_summary.txt.gz` in `data/raw/`. Get ThermoMPNN once, pinned to the version used:
+
+```bash
+git clone https://github.com/Kuhlman-Lab/ThermoMPNN.git data/raw/ThermoMPNN
+git -C data/raw/ThermoMPNN checkout 370f76ec62bd929f7425e311d8df04a0d094990f
+```
+
+Then run in order:
+
+```bash
+python -m src.data_clinvar
+python -m src.data_gnomad
+python -m src.build_variants
+python -m src.structures
+python -m src.patches
+python -m src.stability
+python -m src.conservation
+python -m src.build_features
+python -m src.models_lr
+python -m src.models_cnn
+python -m src.evaluate
+python -m src.check_pooling
+python -m src.analysis
+python -m src.check_regions
+```
+
+(Later phases to be added.)
 
 ## Data sources
 ClinVar, gnomAD, AlphaFold Protein Structure Database, UniProt.

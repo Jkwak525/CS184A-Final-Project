@@ -1,0 +1,31 @@
+gene,region,0,1
+KCNQ2,Extracellular loops,1,21
+KCNQ2,Large cytoplasmic parts,23,87
+KCNQ2,Pore (S5-S6),1,130
+KCNQ2,S1-S3,5,23
+KCNQ2,S4 voltage sensor,0,29
+KCNQ2,Short cytoplasmic linkers,1,17
+KCNQ3,Extracellular loops,3,1
+KCNQ3,Large cytoplasmic parts,14,5
+KCNQ3,Pore (S5-S6),7,19
+KCNQ3,S1-S3,5,0
+KCNQ3,S4 voltage sensor,0,4
+KCNQ3,Short cytoplasmic linkers,3,0
+SCN1A,Extracellular loops,14,151
+SCN1A,Large cytoplasmic parts,43,137
+SCN1A,Pore (S5-S6),22,362
+SCN1A,S1-S3,26,125
+SCN1A,S4 voltage sensor,1,58
+SCN1A,Short cytoplasmic linkers,5,56
+SCN2A,Extracellular loops,21,31
+SCN2A,Large cytoplasmic parts,46,41
+SCN2A,Pore (S5-S6),16,89
+SCN2A,S1-S3,13,47
+SCN2A,S4 voltage sensor,1,33
+SCN2A,Short cytoplasmic linkers,8,40
+SCN8A,Extracellular loops,18,13
+SCN8A,Large cytoplasmic parts,28,33
+SCN8A,Pore (S5-S6),7,63
+SCN8A,S1-S3,21,30
+SCN8A,S4 voltage sensor,2,38
+SCN8A,Short cytoplasmic linkers,4,31
