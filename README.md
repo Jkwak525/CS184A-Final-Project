@@ -1,8 +1,8 @@
 # Destabilization vs. Structural Context in Epilepsy Ion Channel Variants
 
-**Question:** Among epilepsy-associated ion channel missense variants, does predicted protein destabilization explain pathogenicity as well as 3D structural location does?
+CS184A final project. Does a missense variant's predicted effect on protein stability (ΔΔG) explain pathogenicity as well as its 3D structural location does?
 
-We train classifiers (logistic regression and a 2D CNN) to predict whether variants are pathogenic, and compare models built on stability (ΔΔG) against models built on the 3D structural neighborhood, evaluated with leave-one-gene-out cross-validation.
+I trained four models on 2,073 variants in five epilepsy ion channel genes (SCN1A, SCN2A, SCN8A, KCNQ2, KCNQ3) and evaluated them with leave-one-gene-out cross-validation. Within genes, neither stability nor structure clearly beat the other or a conservation baseline (mean per-gene AUROC 0.837 to 0.852). Full details are in the final report.
 
 ## Setup
 
@@ -12,17 +12,11 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Install PyTorch separately for your machine (see https://pytorch.org/get-started/locally/):
-- **PC (NVIDIA RTX 2060):** choose the CUDA build
-- **MacBook:** default build (uses Apple Silicon GPU via MPS if available)
+Install PyTorch separately for your machine (https://pytorch.org/get-started/locally/).
 
-ThermoMPNN (stability predictions) is installed separately on the PC — see its GitHub repository.
+## Reproducing the results
 
-## Project structure
-See `CLAUDE.md` for full context and `docs/project_plan.md` for the phase-by-phase plan.
-
-## Reproducing results
-Put ClinVar's `variant_summary.txt.gz` in `data/raw/`. Get ThermoMPNN once, pinned to the version used:
+Processed data, predictions and figures are already committed, so the evaluation steps run without downloading anything. To rebuild from scratch, put ClinVar's `variant_summary.txt.gz` in `data/raw/` and get ThermoMPNN at the version used:
 
 ```bash
 git clone https://github.com/Kuhlman-Lab/ThermoMPNN.git data/raw/ThermoMPNN
@@ -48,7 +42,18 @@ python -m src.analysis
 python -m src.check_regions
 ```
 
-(Later phases to be added.)
-
 ## Data sources
-ClinVar, gnomAD, AlphaFold Protein Structure Database, UniProt.
+
+- ClinVar (2026-11-23 release): pathogenic and benign labels
+- gnomAD v4: population variants used as benign
+- UniProt: reference sequences and channel region annotations
+- AlphaFold DB v6: predicted structures
+- EBI HMMER (jackhmmer): alignments for conservation
+
+## Layout
+
+- `src/`: pipeline code, one module per step
+- `config/genes.yaml`: gene panel and settings
+- `data/processed/`: variant and feature tables
+- `results/`: predictions and result tables
+- `figures/`: report figures
